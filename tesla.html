@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habib Sadigzade | Data Analyst</title>
+  <meta name="description" content="Habib Sadigzade portfolio - data analytics, Python, SQL and machine learning projects." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <style>
+    :root {
+      --ink: #171a20;
+      --ink-2: #393c41;
+      --ink-3: #5c5e62;
+      --paper: #ffffff;
+      --paper-2: #f4f4f4;
+      --line: #d0d1d2;
+      --blue: #3e6ae1;
+      --blue-hover: #3457b1;
+      --glass: rgba(244, 244, 244, 0.68);
+      --nav-h: 56px;
+      --font: "Universal Sans Display", "Universal Sans Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+    html.lock { overflow: hidden; }
+    body { margin: 0; background: #000; color: var(--ink); font-family: var(--font); font-weight: 400; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, p, ul { margin: 0; }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    .skip { position: absolute; left: 12px; top: -48px; z-index: 100; background: var(--paper); color: var(--ink); padding: 10px 14px; border-radius: 4px; font-weight: 500; transition: top 0.2s; }
+    .skip:focus { top: 12px; }
+
+    /* ---------- nav ---------- */
+    .nav { position: fixed; inset: 0 0 auto 0; height: var(--nav-h); z-index: 40; color: #fff; transition: background 0.3s, color 0.3s; }
+    .nav.light { color: var(--ink); background: rgba(255, 255, 255, 0.86); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+    .nav-inner { height: 100%; padding: 0 clamp(16px, 2.2vw, 32px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+    .wordmark { text-decoration: none; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap; justify-self: start; }
+    .nav-links { display: flex; gap: 2px; }
+    .nav-links a, .nav-right a, .menu-btn { text-decoration: none; font-size: 0.875rem; font-weight: 500; padding: 6px 12px; border-radius: 4px; transition: background 0.2s; background: none; border: 0; color: inherit; cursor: pointer; }
+    .nav-links a:hover, .nav-right a:hover, .menu-btn:hover { background: rgba(128, 128, 128, 0.18); }
+    .nav-right { justify-self: end; display: flex; gap: 2px; }
+    .menu-btn { display: none; justify-self: end; }
+
+    .sheet-menu { position: fixed; inset: var(--nav-h) 0 0 0; z-index: 39; background: var(--paper); color: var(--ink); padding: 16px 24px; display: none; flex-direction: column; }
+    .sheet-menu.open { display: flex; }
+    .sheet-menu a { text-decoration: none; font-size: 1.05rem; font-weight: 500; padding: 16px 0; border-bottom: 1px solid var(--paper-2); }
+
+    /* ---------- full-screen panels ---------- */
+    .panel {
+      position: relative; isolation: isolate; overflow: hidden; color: #fff; text-align: center;
+      min-height: 100vh; min-height: 100svh; scroll-snap-align: start;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      padding: calc(var(--nav-h) + clamp(32px, 9vh, 96px)) 24px clamp(24px, 5vh, 44px);
+    }
+    .panel > .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .panel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.06) 36%, rgba(0, 0, 0, 0.22) 56%, rgba(0, 0, 0, 0.82) 100%); }
+    .hero { background: radial-gradient(ellipse 70% 55% at 50% 38%, #1d2a4a 0%, #0a0d14 55%, #000 100%); }
+    .hero::after { display: none; }
+
+    .eyebrow { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; margin-bottom: 10px; }
+    .panel h1, .panel h2 { font-size: clamp(2.25rem, 5.4vw, 3.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; }
+    .lede { margin: 12px auto 0; max-width: 560px; font-size: 0.95rem; opacity: 0.92; }
+    .lede a { text-underline-offset: 4px; font-weight: 500; }
+    .lede a:hover { opacity: 0.75; }
+
+    .bottom { width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(20px, 4vh, 36px); }
+
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(760px, 100%); margin: 0; padding: 0; list-style: none; }
+    .stats li { padding: 4px 12px; }
+    .stats li + li { border-left: 1px solid rgba(255, 255, 255, 0.35); }
+    .stats strong { display: block; font-size: clamp(1.6rem, 3.6vw, 2.5rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
+    .stats span { display: block; font-size: 0.8rem; opacity: 0.85; margin-top: 2px; }
+    .stats a { text-decoration: none; display: block; }
+    .stats a:hover strong { opacity: 0.8; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; width: 100%; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 264px; height: 40px; padding: 0 24px;
+      border: 3px solid transparent; border-radius: 4px; cursor: pointer; text-decoration: none;
+      font-size: 0.875rem; font-weight: 500; line-height: 1; transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+    .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn.primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+    .btn.glass { background: var(--glass); color: var(--ink); border-color: transparent; }
+    .btn.glass:hover { background: rgba(244, 244, 244, 0.9); }
+    .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.dark:hover { background: #000; }
+    .btn.outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .btn.outline:hover { background: var(--ink); color: #fff; }
+
+    .status { margin-top: 18px; font-size: 0.85rem; opacity: 0.8; }
+
+    /* ---------- light sections ---------- */
+    .light-panel { background: var(--paper); color: var(--ink); min-height: 100vh; min-height: 100svh; scroll-snap-align: start; padding: calc(var(--nav-h) + clamp(40px, 9vh, 96px)) clamp(20px, 5vw, 64px) clamp(40px, 8vh, 80px); display: flex; flex-direction: column; justify-content: center; }
+    .light-panel.alt { background: var(--paper-2); }
+    .light-panel .wrap { width: min(1100px, 100%); margin: 0 auto; }
+    .light-panel h2 { font-size: clamp(2rem, 4.6vw, 3rem); font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; margin-bottom: 8px; }
+    .light-panel .sub { color: var(--ink-3); margin-bottom: clamp(28px, 5vh, 48px); }
+
+    .specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+    .spec { padding: 24px 24px 24px 0; }
+    .spec + .spec { padding-left: 24px; border-left: 1px solid var(--line); }
+    .spec h3 { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px; }
+    .spec ul { list-style: none; padding: 0; }
+    .spec li { font-size: 1.05rem; font-weight: 500; padding: 4px 0; }
+
+    .contact-center { text-align: center; }
+    .contact-center .actions { margin-top: 28px; }
+    .contact-center .btn { min-width: 200px; }
+    .foot { margin-top: clamp(40px, 8vh, 72px); display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-size: 0.8rem; color: var(--ink-3); }
+    .foot a { text-decoration: none; }
+    .foot a:hover { color: var(--ink); }
+
+    /* ---------- case study sheet ---------- */
+    dialog.case { width: min(960px, calc(100% - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); overflow: hidden; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45); }
+    dialog.case::backdrop { background: rgba(0, 0, 0, 0.6); }
+    dialog.case[open] { animation: rise 0.3s ease; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .case-scroll { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; padding: clamp(24px, 4vw, 48px); }
+    .case-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--paper-2); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+    .case-close:hover { background: #e6e6e6; }
+    .case .tag { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+    .case h3 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 500; line-height: 1.1; margin: 8px 48px 12px 0; letter-spacing: -0.01em; }
+    .case .intro { color: var(--ink-2); max-width: 640px; margin-bottom: 28px; }
+    .case h4 { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+    .kpi { padding: 18px 16px 18px 0; }
+    .kpi + .kpi { padding-left: 16px; border-left: 1px solid var(--line); }
+    .kpi strong { display: block; font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 500; line-height: 1.15; }
+    .kpi span { display: block; font-size: 0.82rem; color: var(--ink-3); margin-top: 2px; }
+
+    .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .col { background: var(--paper-2); border-radius: 8px; padding: 18px; }
+    .col h4 { margin-bottom: 8px; }
+    .col p { font-size: 0.92rem; color: var(--ink-2); }
+
+    .case ul.list { padding-left: 20px; margin-bottom: 28px; color: var(--ink-2); font-size: 0.95rem; }
+    .case ul.list li { margin-bottom: 6px; }
+    .case figure { margin: 0 0 28px; }
+    .case figure img { display: block; max-width: 100%; max-height: 340px; width: auto; margin: 0 auto; }
+    .case figcaption { color: var(--ink-3); font-size: 0.82rem; margin-top: 8px; text-align: center; }
+    .case .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .case .tools span { padding: 6px 12px; border-radius: 4px; background: var(--paper-2); font-size: 0.82rem; font-weight: 500; }
+    .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 28px; font-size: 0.82rem; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    .pipeline span { padding: 6px 10px; border-radius: 4px; background: var(--paper-2); }
+    .pipeline span.hl { background: var(--ink); color: #fff; }
+    .pipeline i { color: var(--ink-3); font-style: normal; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 28px; }
+    table.models { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 460px; }
+    table.models th, table.models td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--paper-2); }
+    table.models th:first-child, table.models td:first-child { text-align: left; }
+    table.models th { font-size: 0.74rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+    table.models tbody tr:last-child td { border-bottom: 0; }
+    table.models tr.best td { background: #eef2fd; font-weight: 500; }
+
+    .case-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .case-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+    /* ---------- reveal ---------- */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-right { display: none; }
+      .menu-btn { display: inline-block; }
+      .nav-inner { grid-template-columns: 1fr auto; }
+      .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec:nth-child(3) { padding-left: 0; border-left: 0; }
+      .spec:nth-child(n+3) { border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 640px) {
+      .btn { min-width: 0; width: 100%; max-width: 360px; }
+      .stats li { padding: 4px 8px; }
+      .cols, .kpis { grid-template-columns: minmax(0, 1fr); }
+      .kpi, .kpi + .kpi { padding: 14px 0; border-left: 0; }
+      .kpi + .kpi { border-top: 1px solid var(--line); }
+      .specs { grid-template-columns: minmax(0, 1fr); }
+      .spec, .spec + .spec { padding: 18px 0; border-left: 0; }
+      .spec + .spec { border-top: 1px solid var(--line); }
+      .case-nav { flex-direction: column; }
+      .case-nav .btn, .case-actions .btn { max-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; scroll-snap-type: none; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      dialog.case[open] { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#apartment">Skip to projects</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top" aria-label="Habib Sadigzade, home">Habib Sadigzade</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#apartment">Apartment Safety</a>
+        <a href="#churn">Churn</a>
+        <a href="#olist">Olist</a>
+        <a href="#toolkit">Toolkit</a>
+      </nav>
+      <div class="nav-right"><a href="#contact">Contact</a></div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="sheet-menu">Menu</button>
+    </div>
+  </header>
+
+  <nav class="sheet-menu" id="sheet-menu" aria-label="Menu">
+    <a href="#apartment">Apartment Safety Score</a>
+    <a href="#churn">Churn Prediction</a>
+    <a href="#olist">Olist E-Commerce</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="panel hero" id="projects" aria-label="Introduction" data-theme="dark">
+      <div class="reveal">
+        <p class="eyebrow">Data Analyst</p>
+        <h1>Habib Sadigzade</h1>
+        <p class="lede">I turn messy data into clear decisions, using Python, SQL, Tableau and machine learning.</p>
+        <p class="status">Open to data analyst &amp; automation roles</p>
+      </div>
+      <div class="bottom reveal">
+        <ul class="stats" aria-label="Results at a glance">
+          <li><a href="#case-apartment" data-open="case-apartment"><strong>3,507</strong><span>Toronto buildings scored</span></a></li>
+          <li><a href="#case-churn" data-open="case-churn"><strong>82.5%</strong><span>XGBoost churn recall</span></a></li>
+          <li><a href="#case-olist" data-open="case-olist"><strong>4</strong><span>reusable SQL views</span></a></li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="#apartment">View Projects</a>
+          <a class="btn glass" href="#contact">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 1 -->
+    <section class="panel" id="apartment" aria-label="Apartment Safety Score Toronto" data-theme="dark">
+      <img class="bg" src="pictures/apartment_safety.jpg" alt="Toronto skyline at night" width="1480" height="833" />
+      <div class="reveal">
+        <p class="eyebrow">Safety analytics</p>
+        <h2>Apartment Safety Score</h2>
+        <p class="lede">A weighted 0–100 score that ranks Toronto apartment buildings on fire safety, emergency preparedness and accessibility. <a href="#case-apartment" data-open="case-apartment">Read the case study</a></p>
+      </div>
+      <div class="bottom reveal">
+        <ul class="stats">
+          <li><strong>3,507</strong><span>buildings scored</span></li>
+          <li><strong>13</strong><span>weighted factors</span></li>
+          <li><strong>0–100</strong><span>score scale</span></li>
+        </ul>
+        <div class="actions">
+          <button class="btn primary" type="button" data-open="case-apartment">Case Study</button>
+          <a class="btn glass" href="https://github.com/SadigzadeHabib/portfolio/blob/main/apartment-safety-score-in-toronto.ipynb" target="_blank" rel="noopener">View Code</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 2 -->
+    <section class="panel" id="churn" aria-label="Churn Prediction" data-theme="dark">
+      <img class="bg" src="pictures/churn_prediction.png" alt="Phone and analytics chart illustration" width="1536" height="1024" loading="lazy" />
+      <div class="reveal">
+        <p class="eyebrow">Machine learning</p>
+        <h2>Churn Prediction</h2>
+        <p class="lede">Four models compared on Orange Telecom customer data to find who is likely to leave, and why. <a href="#case-churn" data-open="case-churn">Read the case study</a></p>
+      </div>
+      <div class="bottom reveal">
+        <ul class="stats">
+          <li><strong>82.5%</strong><span>recall (XGBoost)</span></li>
+          <li><strong>94.3%</strong><span>accuracy</span></li>
+          <li><strong>4</strong><span>models compared</span></li>
+        </ul>
+        <div class="actions">
+          <button class="btn primary" type="button" data-open="case-churn">Case Study</button>
+          <a class="btn glass" href="https://github.com/SadigzadeHabib/portfolio/blob/main/telecom-churn-prediction.ipynb" target="_blank" rel="noopener">View Code</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 3 -->
+    <section class="panel" id="olist" aria-label="Olist E-Commerce" data-theme="dark">
+      <img class="bg" src="pictures/olist_sql_project.jpg" alt="E-commerce analytics interface concept" width="1254" height="836" loading="lazy" />
+      <div class="reveal">
+        <p class="eyebrow">SQL analytics</p>
+        <h2>Olist E-Commerce</h2>
+        <p class="lede">A MySQL pipeline that cleans raw order data into one fact table and four reporting views. <a href="#case-olist" data-open="case-olist">Read the case study</a></p>
+      </div>
+      <div class="bottom reveal">
+        <ul class="stats">
+          <li><strong>4</strong><span>tables built</span></li>
+          <li><strong>4</strong><span>reporting views</span></li>
+          <li><strong>5</strong><span>monthly KPIs</span></li>
+        </ul>
+        <div class="actions">
+          <button class="btn primary" type="button" data-open="case-olist">Case Study</button>
+          <a class="btn glass" href="https://github.com/SadigzadeHabib/portfolio/blob/main/olist_ecommerce.sql" target="_blank" rel="noopener">View SQL</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLKIT -->
+    <section class="light-panel" id="toolkit" aria-label="Toolkit" data-theme="light">
+      <div class="wrap">
+        <div class="reveal">
+          <h2>Toolkit</h2>
+          <p class="sub">What I reach for, grouped by the job it does.</p>
+        </div>
+        <div class="specs reveal">
+          <div class="spec"><h3>Languages</h3><ul><li>Python</li><li>SQL</li></ul></div>
+          <div class="spec"><h3>Analysis &amp; ML</h3><ul><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>XGBoost</li></ul></div>
+          <div class="spec"><h3>Visualization</h3><ul><li>Tableau</li><li>Matplotlib</li><li>Seaborn</li></ul></div>
+          <div class="spec"><h3>Databases</h3><ul><li>MySQL</li><li>CTEs</li><li>Window functions</li><li>Views</li><li>Indexing</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="light-panel alt" id="contact" aria-label="Contact" data-theme="light">
+      <div class="wrap contact-center">
+        <div class="reveal">
+          <h2>Let’s connect</h2>
+          <p class="sub" style="margin-bottom:0">Open to data analyst, AI automation, and Python/SQL-focused opportunities.</p>
+          <div class="actions">
+            <a class="btn dark" href="mailto:sadigzadehabib@gmail.com">Email Me</a>
+            <button class="btn outline" type="button" id="copy-email" data-email="sadigzadehabib@gmail.com">Copy Email</button>
+            <a class="btn outline" href="https://linkedin.com/in/habib-sadigzade" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn outline" href="https://github.com/sadigzadehabib" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <div class="foot">
+          <span>© 2026 Habib Sadigzade</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sr-toast" id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#171a20;color:#fff;padding:10px 18px;border-radius:4px;font-size:.875rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80"></div>
+
+  <!-- ============ CASE STUDIES ============ -->
+
+  <dialog class="case" id="case-apartment" aria-labelledby="ct-apartment">
+    <button class="case-close" type="button" data-close aria-label="Close">×</button>
+    <div class="case-scroll">
+      <span class="tag">Safety analytics</span>
+      <h3 id="ct-apartment">Apartment Safety Score Toronto</h3>
+      <p class="intro">A Safety Score Ranking for Toronto apartment buildings, built from the city's apartment building registration data and weighted on fire safety, emergency preparedness and accessibility.</p>
+
+      <div class="kpis">
+        <div class="kpi"><strong>3,507</strong><span>buildings scored, from 3,597 registrations</span></div>
+        <div class="kpi"><strong>13</strong><span>weighted safety factors</span></div>
+        <div class="kpi"><strong>0–100</strong><span>score scale (observed range 1.9 to 94.9)</span></div>
+      </div>
+
+      <div class="cols">
+        <div class="col"><h4>Problem</h4><p>There is no standardized way to rank apartment buildings on safety compliance, and the registration data has many attributes (70 columns) that need careful selection.</p></div>
+        <div class="col"><h4>Approach</h4><p>Kept 21 relevant columns, filled gaps with "NO" or 0, and dropped rows missing a postal code or year built. Grouped postal prefixes into Toronto regions and buildings into 25-year age groups. Encoded Yes/No as 1/0 and weighted 13 factors: approved fire-safety plan 18%; fire alarm, sprinklers, fire escape and emergency power 10% each; the rest 5%, and elevators 2%.</p></div>
+        <div class="col"><h4>Result</h4><p>Newest buildings (1–25 years) average ~0.72; buildings aged 76–175 years average ~0.45–0.54; 200+ year-old buildings recover to ~0.68. Scarborough is highest (~0.68); West Toronto and Etobicoke/York are lower (~0.53–0.57). Averages are on the 0–1 scale.</p></div>
+      </div>
+
+      <figure>
+        <img src="assets/charts/apt-by-age.png" alt="Average safety score by building age group" loading="lazy" />
+        <figcaption>Average safety score by building age group.</figcaption>
+      </figure>
+
+      <h4>Recommendations</h4>
+      <ul class="list">
+        <li>Target safety regulations at mid-aged buildings (76–175 years old) to reduce fire hazards and modernize safety infrastructure.</li>
+        <li>Study why Scarborough has higher safety scores and apply similar policies to lower-scoring regions.</li>
+        <li>Encourage landlords and property owners to upgrade fire-safety features to push scores above 0.8.</li>
+      </ul>
+
+      <div class="tools"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Matplotlib</span><span>Seaborn</span></div>
+      <div class="case-actions">
+        <a class="btn dark" href="https://github.com/SadigzadeHabib/portfolio/blob/main/apartment-safety-score-in-toronto.ipynb" target="_blank" rel="noopener">View code on GitHub</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case" id="case-churn" aria-labelledby="ct-churn">
+    <button class="case-close" type="button" data-close aria-label="Close">×</button>
+    <div class="case-scroll">
+      <span class="tag">Machine learning</span>
+      <h3 id="ct-churn">Churn Prediction</h3>
+      <p class="intro">Four models compared on Orange Telecom customer data to identify who is likely to churn, and which features drive it.</p>
+
+      <div class="kpis">
+        <div class="kpi"><strong>3,333</strong><span>customers analysed</span></div>
+        <div class="kpi"><strong>4</strong><span>models compared</span></div>
+        <div class="kpi"><strong>82.5%</strong><span>XGBoost recall: 80 of 97 churners caught in the test set</span></div>
+      </div>
+
+      <div class="cols">
+        <div class="col"><h4>Problem</h4><p>Only a small share of customers churn (class imbalance), so accuracy alone is misleading. Missing a real churner costs more than flagging a loyal customer, so recall is prioritised.</p></div>
+        <div class="col"><h4>Approach</h4><p>Dropped the four charge columns (correlation 1.00 with minutes), voice_mail_plan (0.96 with voicemail messages), state and area code. Used an 80/20 train-test split and class weighting, then compared four models and lowered the Random Forest and XGBoost threshold to 0.4.</p></div>
+        <div class="col"><h4>Result</h4><p>XGBoost gave the best overall performance: 94.3% accuracy, 82.5% recall and 79.2% precision, catching more churners than any other model. Top drivers: international plan, then customer-service calls (4 or more calls shows a visible spike in churn).</p></div>
+      </div>
+
+      <h4>Model comparison (test set)</h4>
+      <div class="table-wrap">
+        <table class="models">
+          <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th></tr></thead>
+          <tbody>
+            <tr><td>Logistic regression</td><td>78.3%</td><td>38.1%</td><td>81.3%</td></tr>
+            <tr><td>Polynomial logistic regression</td><td>84.9%</td><td>48.5%</td><td>82.3%</td></tr>
+            <tr><td>Random forest (threshold 0.4)</td><td>95.1%</td><td>88.1%</td><td>76.3%</td></tr>
+            <tr class="best"><td>XGBoost (threshold 0.4)</td><td>94.3%</td><td>79.2%</td><td>82.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <img src="assets/charts/churn-feature-importance.png" alt="XGBoost feature importance chart" loading="lazy" />
+        <figcaption>XGBoost feature importance.</figcaption>
+      </figure>
+
+      <h4>Recommendations</h4>
+      <ul class="list">
+        <li>Implement targeted retention campaigns for customers with international plans, who show the highest likelihood of churn.</li>
+        <li>Establish a proactive support follow-up process for customers with frequent service interactions.</li>
+        <li>Design engagement-driven interventions (feature education or personalized outreach) for users with low voicemail usage or overall service activity.</li>
+      </ul>
+
+      <div class="tools"><span>Python</span><span>Scikit-learn</span><span>XGBoost</span><span>Pandas</span></div>
+      <div class="case-actions">
+        <a class="btn dark" href="https://github.com/SadigzadeHabib/portfolio/blob/main/telecom-churn-prediction.ipynb" target="_blank" rel="noopener">View code on GitHub</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case" id="case-olist" aria-labelledby="ct-olist">
+    <button class="case-close" type="button" data-close aria-label="Close">×</button>
+    <div class="case-scroll">
+      <span class="tag">SQL analytics</span>
+      <h3 id="ct-olist">Olist E-Commerce</h3>
+      <p class="intro">A MySQL pipeline that cleans the raw customer, order and order-item tables, builds one fact table with a row per order, and exposes four reporting views.</p>
+
+      <div class="kpis">
+        <div class="kpi"><strong>4</strong><span>tables built (3 cleaned + 1 fact)</span></div>
+        <div class="kpi"><strong>4</strong><span>reporting views</span></div>
+        <div class="kpi"><strong>5</strong><span>KPIs in the monthly view</span></div>
+      </div>
+
+      <div class="pipeline" aria-label="Data pipeline">
+        <span>raw order tables</span><i>→</i><span>*_cleaned</span><i>→</i><span class="hl">fact_orders_min</span><i>→</i><span class="hl">4 KPI views</span>
+      </div>
+
+      <div class="cols">
+        <div class="col"><h4>Goal</h4><p>One tidy fact table that KPIs and dashboards can query directly, instead of re-joining and re-cleaning the raw tables for each question.</p></div>
+        <div class="col"><h4>Approach</h4><p>Kept one row per unique customer (earliest customer_id), converted order timestamps to dates, and floored item price and freight at 0. Rolled items up in a CTE, then joined everything into fact_orders_min with days_to_deliver, delay_days and gross_order_value, plus primary keys and indexes on date and state.</p></div>
+        <div class="col"><h4>Output</h4><p>v_monthly_kpis, v_top_state_by_month (top state per month via ROW_NUMBER), v_city_revenue (revenue and orders by city), and v_recent_orders (last 90 days).</p></div>
+      </div>
+
+      <h4>KPIs in the monthly view</h4>
+      <ul class="list">
+        <li>Orders and revenue (total gross order value = items + freight).</li>
+        <li>Average order value.</li>
+        <li>Average days to deliver (purchase to delivery).</li>
+        <li>Late-delivery rate: share of orders delivered after the estimated date.</li>
+      </ul>
+
+      <div class="tools"><span>MySQL</span><span>CTEs</span><span>Window functions</span><span>Views</span><span>Indexing</span></div>
+      <div class="case-actions">
+        <a class="btn dark" href="https://github.com/SadigzadeHabib/portfolio/blob/main/olist_ecommerce.sql" target="_blank" rel="noopener">View SQL on GitHub</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+
+      /* ----- case-study sheets ----- */
+      var dialogs = Array.prototype.slice.call(document.querySelectorAll("dialog.case"));
+      function openCase(id, push) {
+        var d = document.getElementById(id);
+        if (!d || !d.showModal) return;
+        dialogs.forEach(function (o) { if (o !== d && o.open) o.close(); });
+        if (!d.open) d.showModal();
+        root.classList.add("lock");
+        d.querySelector(".case-scroll").scrollTop = 0;
+        if (push) history.replaceState(null, "", "#" + id);
+      }
+      document.querySelectorAll("[data-open]").forEach(function (el) {
+        el.addEventListener("click", function (e) { e.preventDefault(); openCase(el.getAttribute("data-open"), true); });
+      });
+      dialogs.forEach(function (d, i) {
+        var nav = document.createElement("div");
+        nav.className = "case-nav";
+        [[-1, "Previous"], [1, "Next"]].forEach(function (p) {
+          var t = dialogs[(i + p[0] + dialogs.length) % dialogs.length];
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "btn outline";
+          b.textContent = p[1] + ": " + t.querySelector("h3").textContent;
+          b.addEventListener("click", function () { openCase(t.id, true); });
+          nav.appendChild(b);
+        });
+        d.querySelector(".case-scroll").appendChild(nav);
+        d.addEventListener("close", function () {
+          if (!dialogs.some(function (o) { return o.open; })) {
+            root.classList.remove("lock");
+            if (location.hash === "#" + d.id) history.replaceState(null, "", location.pathname + location.search + "#projects");
+          }
+        });
+        d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+        d.querySelector("[data-close]").addEventListener("click", function () { d.close(); });
+      });
+      function fromHash() { var id = location.hash.slice(1); if (id.indexOf("case-") === 0) openCase(id, false); }
+      window.addEventListener("hashchange", fromHash);
+      fromHash();
+
+      /* ----- nav: light or dark depending on the section underneath ----- */
+      var nav = document.getElementById("nav");
+      var panels = Array.prototype.slice.call(document.querySelectorAll("[data-theme]"));
+      function theme() {
+        var y = 28, light = false;
+        panels.forEach(function (p) { var r = p.getBoundingClientRect(); if (r.top <= y && r.bottom > y) light = p.getAttribute("data-theme") === "light"; });
+        nav.classList.toggle("light", light);
+      }
+      window.addEventListener("scroll", theme, { passive: true });
+      window.addEventListener("resize", theme);
+      theme();
+
+      /* ----- mobile menu ----- */
+      var btn = document.getElementById("menu-btn"), menu = document.getElementById("sheet-menu");
+      function setMenu(open) {
+        menu.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.textContent = open ? "Close" : "Menu";
+        nav.classList.toggle("light", open || nav.classList.contains("light"));
+        if (!open) theme();
+      }
+      btn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+      menu.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("open")) setMenu(false); });
+
+      /* ----- reveal on scroll ----- */
+      var items = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+        }, { threshold: 0.15 });
+        items.forEach(function (el) { io.observe(el); });
+      } else { items.forEach(function (el) { el.classList.add("in"); }); }
+
+      /* ----- copy email ----- */
+      var toast = document.getElementById("toast"), timer;
+      function say(msg) { toast.textContent = msg; toast.style.opacity = "1"; clearTimeout(timer); timer = setTimeout(function () { toast.style.opacity = "0"; }, 2200); }
+      var copy = document.getElementById("copy-email");
+      copy.addEventListener("click", function () {
+        var email = copy.getAttribute("data-email");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () { say("Email copied"); }, function () { say(email); });
+        } else { say(email); }
+      });
+    })();
+  </script>
+</body>
+</html>

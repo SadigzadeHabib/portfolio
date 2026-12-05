@@ -3,15 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Habib Sadigzade portfolio - data analytics, Python, SQL, Tableau, and machine learning projects." />
   <title>Habib Sadigzade | Data Analyst Portfolio</title>
+  <meta name="description" content="Habib Sadigzade portfolio - data analytics, Python, SQL, Tableau, and machine learning projects." />
+  <link rel="canonical" href="https://sadigzadehabib.github.io/portfolio/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Habib Sadigzade | Data Analyst Portfolio" />
+  <meta property="og:description" content="Turning messy data into clear decisions. Python, SQL, Tableau and machine learning projects." />
+  <meta property="og:url" content="https://sadigzadehabib.github.io/portfolio/" />
+  <meta property="og:image" content="https://sadigzadehabib.github.io/portfolio/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <style>
     :root {
       --bg: #070a12;
-      --bg-soft: #0f1422;
       --card: rgba(255, 255, 255, 0.075);
-      --card-strong: rgba(255, 255, 255, 0.11);
       --line: rgba(255, 255, 255, 0.14);
       --text: #f4f7fb;
       --muted: #aeb8c8;
@@ -22,16 +29,11 @@
       --shadow: 0 24px 80px rgba(0, 0, 0, 0.46);
       --radius-xl: 28px;
       --radius-lg: 22px;
-      --radius-md: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    html.modal-open { overflow: hidden; }
 
     body {
       margin: 0;
@@ -41,9 +43,11 @@
         radial-gradient(circle at 85% 12%, rgba(167, 139, 250, 0.18), transparent 30rem),
         radial-gradient(circle at 50% 85%, rgba(68, 240, 208, 0.08), transparent 35rem),
         var(--bg);
+      background-attachment: fixed;
       color: var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     body::before {
@@ -55,647 +59,290 @@
         linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
       background-size: 72px 72px;
       mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 75%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 75%);
     }
 
-    a {
-      color: inherit;
-    }
+    a { color: inherit; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
-    .site-shell {
-      width: min(1180px, calc(100% - 40px));
-      margin: 0 auto;
-    }
+    .site-shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; position: relative; }
 
+    /* ---------- nav ---------- */
     .nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(18px);
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       background: rgba(7, 10, 18, 0.72);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-
     .nav-inner {
-      width: min(1180px, calc(100% - 40px));
-      margin: 0 auto;
-      min-height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
+      width: min(1180px, calc(100% - 40px)); margin: 0 auto; min-height: 74px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
     .brand-mark {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--blue), var(--violet));
-      color: #06101f;
+      width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--violet)); color: #06101f;
       box-shadow: 0 12px 40px rgba(100, 210, 255, 0.24);
     }
+    .nav-links { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.95rem; }
+    .nav-links a { text-decoration: none; padding: 10px 12px; border-radius: 999px; transition: 0.2s ease; }
+    .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      padding: 10px 12px;
-      border-radius: 999px;
-      transition: 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .hero {
-      padding: 86px 0 44px;
-      display: grid;
-      grid-template-columns: minmax(0, 900px);
-      justify-content: center;
-      align-items: center;
-    }
-
-    .hero-copy,
-    .featured,
-    .project-card,
-    .contact-section {
+    /* ---------- hero ---------- */
+    .hero { padding: 96px 0 40px; display: grid; grid-template-columns: minmax(0, 900px); justify-content: center; }
+    .glass {
       border: 1px solid var(--line);
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.048));
       box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     }
-
     .hero-copy {
-      border-radius: var(--radius-xl);
-      padding: clamp(34px, 6vw, 72px);
-      overflow: hidden;
-      position: relative;
-      text-align: center;
+      border-radius: var(--radius-xl); padding: clamp(34px, 6vw, 72px);
+      overflow: hidden; position: relative; text-align: center;
     }
-
     .hero-copy::after {
-      content: "";
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      right: -110px;
-      bottom: -160px;
+      content: ""; position: absolute; width: 320px; height: 320px; right: -110px; bottom: -160px;
       background: radial-gradient(circle, rgba(100, 210, 255, 0.24), transparent 67%);
     }
-
     .hero-copy::before {
-      content: "";
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      left: -120px;
-      top: -150px;
+      content: ""; position: absolute; width: 300px; height: 300px; left: -120px; top: -150px;
       background: radial-gradient(circle, rgba(167, 139, 250, 0.22), transparent 66%);
     }
-
-    .hero-copy > * {
-      position: relative;
-      z-index: 1;
-    }
+    .hero-copy > * { position: relative; z-index: 1; }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border: 1px solid rgba(100, 210, 255, 0.28);
-      border-radius: 999px;
-      background: rgba(100, 210, 255, 0.08);
-      color: #bdeeff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin: 0 auto 20px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px;
+      border: 1px solid rgba(100, 210, 255, 0.28); border-radius: 999px;
+      background: rgba(100, 210, 255, 0.08); color: #bdeeff;
+      font-size: 0.85rem; font-weight: 700; margin: 0 auto 22px;
     }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 7vw, 5.7rem);
-      line-height: 0.92;
-      letter-spacing: -0.08em;
-      margin-bottom: 22px;
-    }
-
+    h1 { font-size: clamp(2.4rem, 6.4vw, 5rem); line-height: 1; letter-spacing: -0.065em; margin-bottom: 22px; }
     .gradient-text {
       background: linear-gradient(90deg, #ffffff, #bdeeff 45%, #c7b7ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-
-    .hero-lede {
-      color: var(--muted);
-      font-size: clamp(1.03rem, 1.6vw, 1.22rem);
-      max-width: 720px;
-      margin: 0 auto 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: center;
-    }
+    .hero-lede { color: var(--muted); font-size: clamp(1.03rem, 1.6vw, 1.2rem); max-width: 640px; margin: 0 auto 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
 
     .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 13px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 13px 20px; border-radius: 999px; text-decoration: none;
+      font: inherit; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text); background: rgba(255, 255, 255, 0.07);
     }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #06101f; border-color: transparent; box-shadow: 0 14px 36px rgba(100, 210, 255, 0.22); }
 
-    .button.primary {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #06101f;
-      border-color: transparent;
-      box-shadow: 0 14px 36px rgba(100, 210, 255, 0.22);
-    }
-
-    .button.secondary {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.07);
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-    }
-
-    .hero-panel {
-      border-radius: var(--radius-xl);
-      padding: 24px;
-      display: grid;
-      align-content: space-between;
-      gap: 18px;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .stat-card {
-      min-height: 132px;
-      padding: 20px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .stat-card strong {
-      display: block;
-      font-size: 2rem;
-      letter-spacing: -0.06em;
-      line-height: 1;
-      margin-bottom: 10px;
-    }
-
-    .stat-card span {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .skills-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .hero-skills {
-      justify-content: center;
-      margin-top: 26px;
-    }
-
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero .chips { justify-content: center; margin-top: 26px; }
     .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 11px;
-      border-radius: 999px;
-      color: #dce7f5;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      font-size: 0.88rem;
-      font-weight: 700;
+      display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 999px;
+      color: #dce7f5; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 0.86rem; font-weight: 700;
     }
 
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 24px;
-      margin: 64px 0 22px;
-    }
+    /* ---------- projects ---------- */
+    .section-heading { margin: 72px 0 26px; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -0.065em; margin-bottom: 10px; }
+    .section-heading p { color: var(--muted); max-width: 560px; margin: 0; }
 
-    .section-heading h2 {
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      line-height: 1;
-      letter-spacing: -0.065em;
-      margin-bottom: 8px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 0;
+    .project-label {
+      display: inline-block; width: fit-content; color: #bdeeff; border: 1px solid rgba(100, 210, 255, 0.26);
+      background: rgba(100, 210, 255, 0.08); padding: 7px 11px; border-radius: 999px;
+      font-weight: 900; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;
     }
 
     .featured {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius-xl);
-      padding: clamp(18px, 3vw, 30px);
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
-      gap: 28px;
+      border-radius: var(--radius-xl); overflow: hidden; padding: clamp(18px, 3vw, 28px);
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 28px; align-items: center;
     }
+    .project-image { display: block; overflow: hidden; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.12); background: #101827; }
+    .featured .project-image { height: 100%; min-height: 340px; }
+    .project-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .project-card:hover .project-image img, .featured:hover .project-image img { transform: scale(1.04); }
 
-    .featured::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(115deg, rgba(100, 210, 255, 0.14), transparent 40%),
-        radial-gradient(circle at 82% 12%, rgba(68, 240, 208, 0.16), transparent 28rem);
-      pointer-events: none;
-    }
+    .featured-content { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 6px 4px; }
+    .featured h3 { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -0.06em; margin: 0; }
+    .summary { color: var(--muted); margin: 0; }
 
-    .featured > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .featured-media {
-      min-height: 430px;
-      border-radius: 24px;
-      overflow: hidden;
-      position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #101827;
-      text-decoration: none;
-    }
-
-    .featured-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: saturate(1.08) contrast(1.02);
-      transition: transform 0.5s ease;
-    }
-
-    .featured-media:hover img {
-      transform: scale(1.045);
-    }
-
-    .media-overlay {
-      position: absolute;
-      inset: auto 16px 16px 16px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .score-card {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 14px;
-      padding: 14px;
-      border-radius: 18px;
-      background: rgba(6, 13, 25, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(14px);
-    }
-
-    .score-dot {
-      width: 44px;
-      height: 44px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(100, 210, 255, 0.95), rgba(68, 240, 208, 0.95));
-      color: #06101f;
-      font-weight: 900;
-    }
-
-    .score-card span {
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .score-card strong {
-      display: block;
-      color: var(--text);
-      font-size: 0.98rem;
-    }
-
-    .risk-pill {
-      color: #07111e;
-      background: #c8fff5;
-      padding: 7px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 900;
-    }
-
-    .featured-content {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 18px;
-      padding: 8px 4px;
-    }
-
-    .project-label {
-      width: fit-content;
-      color: #bdeeff;
-      border: 1px solid rgba(100, 210, 255, 0.26);
-      background: rgba(100, 210, 255, 0.08);
-      padding: 8px 11px;
-      border-radius: 999px;
-      font-weight: 900;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .featured h2 {
-      font-size: clamp(2rem, 4vw, 3.55rem);
-      line-height: 0.98;
-      letter-spacing: -0.07em;
-      margin-bottom: 0;
-    }
-
-    .featured-summary {
-      color: var(--muted);
-      font-size: 1.02rem;
-      margin: 0;
-    }
-
-    .case-study-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .case-item {
-      padding: 14px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.065);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .case-item small {
-      display: block;
-      color: var(--blue);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 7px;
-      font-size: 0.72rem;
-    }
-
-    .case-item p {
-      color: #d9e2ef;
-      font-size: 0.91rem;
-      margin: 0;
-      line-height: 1.45;
-    }
-
-    .tech-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 2px;
-    }
-
-    .featured-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 11px;
-      margin-top: 2px;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-bottom: 64px;
-    }
-
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; margin-bottom: 64px; }
     .project-card {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+      border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.24s ease, border-color 0.24s ease;
     }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(100, 210, 255, 0.34); }
+    .project-card .project-image { height: 250px; border-radius: 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .project-body { padding: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; flex: 1; }
+    .project-body h3 { font-size: 1.55rem; letter-spacing: -0.045em; margin: 0; }
+    .project-body .summary { margin-bottom: 4px; }
+    .project-body .button { margin-top: auto; }
 
-    .project-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(100, 210, 255, 0.34);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.055));
-    }
-
-    .project-image {
-      display: block;
-      height: 286px;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      background: #101827;
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s ease;
-    }
-
-    .project-card:hover .project-image img {
-      transform: scale(1.045);
-    }
-
-    .project-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      min-height: 260px;
-    }
-
-    .project-body h3 {
-      font-size: 1.55rem;
-      letter-spacing: -0.045em;
-      margin-bottom: 8px;
-    }
-
-    .project-body p {
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .project-footer {
-      margin-top: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .mini-link {
-      color: #bdeeff;
-      text-decoration: none;
-      font-weight: 900;
-    }
-
+    /* ---------- contact ---------- */
     .contact-section {
-      border-radius: var(--radius-xl);
-      margin: 0 auto 60px;
-      padding: clamp(28px, 4vw, 44px);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 24px;
+      border-radius: var(--radius-xl); margin: 0 auto 60px; padding: clamp(28px, 4vw, 44px);
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px;
     }
+    .contact-section h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -0.06em; line-height: 1; margin-bottom: 10px; }
+    .contact-section p { color: var(--muted); margin: 0; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
 
-    .contact-section h2 {
-      font-size: clamp(1.8rem, 4vw, 2.7rem);
-      letter-spacing: -0.06em;
-      line-height: 1;
-      margin-bottom: 10px;
+    footer { border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--muted-2); padding: 28px 0; text-align: center; }
+
+    /* ---------- project details popup ---------- */
+    dialog.modal {
+      width: min(860px, calc(100% - 24px)); max-height: calc(100vh - 32px); padding: 0; margin: auto;
+      border: 1px solid var(--line); border-radius: var(--radius-xl); color: var(--text);
+      background: #0d1220; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7); overflow: hidden;
     }
+    dialog.modal::backdrop { background: rgba(3, 5, 10, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    dialog.modal[open] { animation: pop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
 
-    .contact-section p {
-      color: var(--muted);
-      margin-bottom: 0;
+    .modal-scroll { max-height: calc(100vh - 32px); overflow-y: auto; padding: clamp(24px, 4vw, 40px); }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: var(--text);
+      font-size: 1.3rem; line-height: 1; cursor: pointer; transition: background 0.2s;
     }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.16); }
+    .modal h3 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.02; letter-spacing: -0.06em; margin: 14px 44px 12px 0; }
+    .modal .lede { color: var(--muted); margin-bottom: 24px; max-width: 640px; }
 
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: flex-end;
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .kpi { padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .kpi strong { display: block; font-size: clamp(1.5rem, 3.4vw, 2rem); letter-spacing: -0.05em; line-height: 1.1; }
+    .kpi span { color: var(--muted); font-size: 0.85rem; line-height: 1.35; display: block; margin-top: 4px; }
+
+    .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .detail { padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .detail small { display: block; color: var(--blue); font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; margin-bottom: 8px; }
+    .detail p { color: #d9e2ef; font-size: 0.92rem; line-height: 1.5; margin: 0; }
+
+    .modal h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted-2); margin: 0 0 10px; }
+    .modal ul { margin: 0 0 24px; padding-left: 20px; color: #d9e2ef; font-size: 0.95rem; }
+    .modal li { margin-bottom: 6px; }
+    .modal li::marker { color: var(--blue); }
+
+    .modal figure { margin: 0 0 24px; }
+    .modal figure .fig { background: #fff; border-radius: 16px; padding: 12px; }
+    .modal figure img { display: block; margin: 0 auto; max-width: 100%; max-height: 340px; width: auto; height: auto; }
+    .modal figcaption { color: var(--muted-2); font-size: 0.85rem; margin-top: 8px; }
+
+    .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 24px; font-size: 0.82rem; }
+    .pipeline span { padding: 7px 11px; border-radius: 10px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    .pipeline span.hl { color: #bdeeff; border-color: rgba(100, 210, 255, 0.35); background: rgba(100, 210, 255, 0.09); }
+    .pipeline i { color: var(--muted-2); font-style: normal; }
+
+    .modal .chips { margin-bottom: 26px; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- UX layer: skip link, active nav, proof strip, result lines, skills, toast ---------- */
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; border-radius: 12px;
+      background: var(--blue); color: #06101f; font-weight: 800; text-decoration: none; transition: top 0.2s;
     }
+    .skip-link:focus { top: 12px; }
 
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--muted-2);
-      padding: 28px 0;
-      text-align: center;
+    .nav-links a[aria-current="true"] { color: var(--text); background: rgba(255, 255, 255, 0.1); }
+    .nav-links a.nav-cta {
+      color: #06101f; font-weight: 800; background: linear-gradient(135deg, var(--blue), var(--cyan)); margin-left: 6px; padding: 10px 16px;
+    }
+    .nav-links a.nav-cta:hover { color: #06101f; background: linear-gradient(135deg, var(--blue), var(--cyan)); transform: translateY(-1px); }
+
+    .status {
+      display: inline-flex; align-items: center; gap: 10px; margin: 0 auto 22px; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid rgba(68, 240, 208, 0.3); background: rgba(68, 240, 208, 0.08); color: #b8fff0; font-size: 0.86rem; font-weight: 700;
+    }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px rgba(68, 240, 208, 0.2); }
+    .hero-copy .eyebrow { display: block; width: fit-content; margin: 0 auto 14px; }
+
+    .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .proof li { padding: 18px 20px; border-radius: 20px; text-align: left; }
+    .proof strong { display: block; font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -0.05em; line-height: 1.1; }
+    .proof span { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .proof a { display: block; text-decoration: none; }
+
+    .result {
+      display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 14px;
+      background: rgba(68, 240, 208, 0.07); border: 1px solid rgba(68, 240, 208, 0.2); color: #d9fff6; font-size: 0.92rem; line-height: 1.4;
+    }
+    .result strong { font-size: 1.35rem; letter-spacing: -0.04em; color: #fff; white-space: nowrap; }
+
+    .link-arrow { color: var(--blue); font-weight: 800; font-size: 0.92rem; }
+    .project-card .button { width: 100%; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 64px; }
+    .skill-group { padding: 22px; border-radius: var(--radius-lg); }
+    .skill-group h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin: 0 0 14px; }
+    .skill-group .chips { gap: 8px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 60;
+      padding: 12px 18px; border-radius: 999px; background: #0d1220; border: 1px solid rgba(68, 240, 208, 0.4); color: #d9fff6; font-weight: 700;
+      box-shadow: var(--shadow); transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .table-wrap { overflow-x: auto; margin-bottom: 24px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; }
+    table.models { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 460px; }
+    table.models th, table.models td { padding: 12px 14px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    table.models th:first-child, table.models td:first-child { text-align: left; }
+    table.models th { color: var(--muted-2); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; }
+    table.models tbody tr:last-child td { border-bottom: 0; }
+    table.models tr.best td { background: rgba(68, 240, 208, 0.08); color: #d9fff6; font-weight: 700; }
+
+    .modal-actions .spacer { flex: 1; }
+    .modal-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+
+    footer .site-shell { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 980px) {
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .proof { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .proof li { padding: 14px 16px; }
+      .skills-grid { grid-template-columns: minmax(0, 1fr); margin-bottom: 40px; }
+      .nav-links a.nav-hide-sm { display: none; }
+      .modal-nav { flex-direction: column; }
+      .modal-nav .button { width: 100%; }
     }
 
     @media (max-width: 980px) {
-      .hero,
-      .featured,
-      .contact-section {
-        grid-template-columns: 1fr;
-      }
-
-      .featured-media {
-        min-height: 360px;
-      }
-
-      .contact-links {
-        justify-content: flex-start;
-      }
+      .featured, .contact-section { grid-template-columns: minmax(0, 1fr); }
+      .featured .project-image { min-height: 300px; }
+      .contact-links { justify-content: flex-start; }
     }
-
     @media (max-width: 720px) {
-      .site-shell,
-      .nav-inner {
-        width: min(100% - 28px, 1180px);
-      }
-
-      .nav-inner {
-        min-height: 66px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .hero {
-        padding-top: 41px;
-      }
-
-      .hero-copy,
-      .featured,
-      .contact-section {
-        border-radius: 22px;
-      }
-
-      .stat-grid,
-      .case-study-grid,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .featured-media {
-        min-height: 285px;
-      }
-
-      .media-overlay {
-        inset: auto 10px 10px 10px;
-      }
-
-      .score-card {
-        grid-template-columns: auto 1fr;
-      }
-
-      .risk-pill {
-        grid-column: 1 / -1;
-        width: fit-content;
-      }
-
-      .project-image {
-        height: 225px;
-      }
-
-      .project-footer {
-        align-items: flex-start;
-        flex-direction: column;
-      }
+      .site-shell, .nav-inner { width: min(100% - 28px, 1180px); }
+      .nav-inner { min-height: 66px; }
+      .nav-links a.hide-sm { display: none; }
+      .hero { padding-top: 44px; }
+      .hero-copy, .featured, .contact-section { border-radius: 22px; }
+      .projects-grid, .detail-grid { grid-template-columns: minmax(0, 1fr); }
+      .kpis { gap: 8px; }
+      .kpi { padding: 12px 10px; }
+      .kpi strong { font-size: 1.35rem; }
+      .kpi span { font-size: 0.76rem; }
+      .brand { gap: 10px; font-size: 0.95rem; }
+      .nav-links { gap: 2px; }
+      .featured .project-image { min-height: 240px; }
+      .project-card .project-image { height: 220px; }
+      .modal-actions .button { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
   <nav class="nav" aria-label="Main navigation">
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="Habib Sadigzade portfolio home">
@@ -703,151 +350,333 @@
         <span>Habib Sadigzade</span>
       </a>
       <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <a href="https://github.com/sadigzadehabib" target="_blank" rel="noopener">GitHub</a>
+        <a href="#projects" class="nav-hide-sm" data-spy>Projects</a>
+        <a href="#skills" class="nav-hide-sm" data-spy>Skills</a>
+        <a class="hide-sm" href="https://github.com/sadigzadehabib" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-cta" href="#contact" data-spy>Contact</a>
       </div>
     </div>
   </nav>
 
   <main id="top" class="site-shell">
-    <section class="hero" aria-label="Portfolio introduction">
-      <div class="hero-copy">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-copy glass">
+        <p class="status">Open to data analyst &amp; automation roles</p>
         <p class="eyebrow">Data Analyst • Python • SQL • Tableau</p>
-        <h1>Turning messy data into <span class="gradient-text">clear decisions.</span></h1>
+        <h1>Hi, I’m Habib.<br />I turn messy data into <span class="gradient-text">clear decisions.</span></h1>
         <p class="hero-lede">
-          I build clean, practical analytics projects using Python, SQL, Tableau, and machine learning — turning raw datasets into clear business insights.
+          I’m a data analyst who builds clean, practical analytics projects with Python, SQL, Tableau, and machine learning — turning raw datasets into clear business insights.
         </p>
         <div class="hero-actions">
           <a class="button primary" href="#projects">View Projects</a>
-          <a class="button secondary" href="mailto:sadigzadehabib@gmail.com">Contact Me</a>
-        </div>
-        <div class="skills-strip hero-skills" aria-label="Skills">
-          <span class="chip">Python</span>
-          <span class="chip">SQL</span>
-          <span class="chip">Tableau</span>
-          <span class="chip">Pandas</span>
-          <span class="chip">Machine Learning</span>
+          <a class="button" href="mailto:sadigzadehabib@gmail.com">Contact Me</a>
         </div>
       </div>
+
+      <ul class="proof" aria-label="Results at a glance">
+        <li class="glass"><a href="#d-apartment" data-open="d-apartment"><strong>3,507</strong><span>Toronto buildings scored for safety</span></a></li>
+        <li class="glass"><a href="#d-churn" data-open="d-churn"><strong>82.5%</strong><span>recall: churners caught by XGBoost</span></a></li>
+        <li class="glass"><a href="#d-olist" data-open="d-olist"><strong>4</strong><span>reusable SQL KPI views</span></a></li>
+      </ul>
     </section>
 
     <section id="projects" aria-label="Projects">
       <div class="section-heading">
-        <div>
-          <h2>Selected projects</h2>
-          <p>Clean case-study cards that show the problem, the technical approach, and the business result.</p>
-        </div>
+        <h2>Selected projects</h2>
+        <p>A few things I’ve built. Open any project for the problem, approach and results.</p>
       </div>
 
-      <article class="featured" aria-label="Featured project: Apartment Safety Score Toronto">
-        <a class="featured-media" href="https://github.com/SadigzadeHabib/github-portfolio/blob/e44d8d360d3f846de8ca3434cc0c70bd097e5ddb/apartment-safety-score-in-toronto.ipynb" target="_blank" rel="noopener">
+      <!-- Featured project -->
+      <article class="featured glass">
+        <a class="project-image" href="#d-apartment" data-open="d-apartment" aria-label="Open details: Apartment Safety Score Toronto">
           <img src="pictures/apartment_safety.jpg" alt="Toronto skyline at night" />
-          <div class="media-overlay">
-            <div class="score-card">
-              <span class="score-dot">A+</span>
-              <div>
-                <span>Project focus</span>
-                <strong>Risk scoring for Toronto apartments</strong>
-              </div>
-              <span class="risk-pill">Safety analytics</span>
-            </div>
-          </div>
         </a>
-
         <div class="featured-content">
-          <span class="project-label">Featured case study</span>
-          <h2>Apartment Safety Score <span class="gradient-text">Toronto</span></h2>
-          <p class="featured-summary">
-            Built a data-driven scoring model to rank apartment buildings by safety risk using hazard and registration data, weighted features, and visual analysis.
-          </p>
-
-          <div class="case-study-grid">
-            <div class="case-item">
-              <small>Problem</small>
-              <p>No simple way for tenants to compare apartment safety risk.</p>
-            </div>
-            <div class="case-item">
-              <small>Approach</small>
-              <p>Cleaned datasets, engineered weighted risk features, and ranked buildings.</p>
-            </div>
-            <div class="case-item">
-              <small>Impact</small>
-              <p>Turns raw city data into a practical safety signal for decisions.</p>
-            </div>
+          <span class="project-label">Featured · Safety analytics</span>
+          <h3>Apartment Safety Score <span class="gradient-text">Toronto</span></h3>
+          <p class="summary">Built a weighted Safety Score (0–100) to rank Toronto apartment buildings on fire safety, emergency preparedness and accessibility, using the city's apartment registration data.</p>
+          <p class="result"><strong>0.72 vs 0.45–0.54</strong><span>average score: newest buildings vs. those aged 76–175 years</span></p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Seaborn</span>
           </div>
-
-          <div class="tech-row" aria-label="Technologies used">
-            <span class="chip">Python</span>
-            <span class="chip">Pandas</span>
-            <span class="chip">NumPy</span>
-            <span class="chip">Matplotlib</span>
-            <span class="chip">Seaborn</span>
-          </div>
-
-          <div class="featured-actions">
-            <a href="https://github.com/SadigzadeHabib/github-portfolio/blob/e44d8d360d3f846de8ca3434cc0c70bd097e5ddb/apartment-safety-score-in-toronto.ipynb" class="button primary" target="_blank" rel="noopener">View Project</a>
-          </div>
+          <button class="button primary" type="button" data-open="d-apartment">Read case study <span aria-hidden="true">→</span></button>
         </div>
       </article>
 
       <div class="projects-grid">
-        <article class="project-card">
-          <a class="project-image" href="https://github.com/SadigzadeHabib/github-portfolio/blob/e44d8d360d3f846de8ca3434cc0c70bd097e5ddb/telecom-churn-prediction.ipynb" target="_blank" rel="noopener">
-            <img src="pictures/churn_prediction.png" alt="Digital phone and analytics chart illustration" />
+        <article class="project-card glass">
+          <a class="project-image" href="#d-churn" data-open="d-churn" aria-label="Open details: Churn Prediction">
+            <img src="pictures/churn_prediction.png" alt="Digital phone and analytics chart illustration" loading="lazy" />
           </a>
           <div class="project-body">
             <span class="project-label">Machine learning</span>
             <h3>Churn Prediction</h3>
-            <p>Built ML models to predict customer churn and identify key retention drivers for business decision-making.</p>
-            <div class="tech-row">
-              <span class="chip">Python</span>
-              <span class="chip">Scikit-learn</span>
-              <span class="chip">XGBoost</span>
-            </div>
-            <div class="project-footer">
-              <a class="mini-link" href="https://github.com/SadigzadeHabib/github-portfolio/blob/e44d8d360d3f846de8ca3434cc0c70bd097e5ddb/telecom-churn-prediction.ipynb" target="_blank" rel="noopener">View project →</a>
-            </div>
+            <p class="summary">Compared four ML models on Orange Telecom customer data to predict churn and identify the key drivers behind it.</p>
+            <p class="result"><strong>82.5%</strong><span>recall: 80 of 97 test-set churners caught, at 79.2% precision</span></p>
+            <div class="chips"><span class="chip">Scikit-learn</span><span class="chip">XGBoost</span></div>
+            <button class="button" type="button" data-open="d-churn">Read case study <span aria-hidden="true">→</span></button>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-image" href="https://github.com/SadigzadeHabib/github-portfolio/blob/e44d8d360d3f846de8ca3434cc0c70bd097e5ddb/olist_ecommerce.sql" target="_blank" rel="noopener">
-            <img src="pictures/olist_sql_project.jpg" alt="E-commerce analytics interface concept" />
+        <article class="project-card glass">
+          <a class="project-image" href="#d-olist" data-open="d-olist" aria-label="Open details: Olist E-Commerce">
+            <img src="pictures/olist_sql_project.jpg" alt="E-commerce analytics interface concept" loading="lazy" />
           </a>
           <div class="project-body">
             <span class="project-label">SQL analytics</span>
             <h3>Olist E-Commerce</h3>
-            <p>Modeled business data and built KPI logic for delivery performance, revenue analysis, and operational insights.</p>
-            <div class="tech-row">
-              <span class="chip">MySQL</span>
-              <span class="chip">CTEs</span>
-              <span class="chip">Views</span>
-              <span class="chip">Indexing</span>
-            </div>
-            <div class="project-footer">
-              <a class="mini-link" href="https://github.com/SadigzadeHabib/github-portfolio/blob/e44d8d360d3f846de8ca3434cc0c70bd097e5ddb/olist_ecommerce.sql" target="_blank" rel="noopener">View SQL →</a>
-            </div>
+            <p class="summary">Cleaned raw order data into one fact table and built four MySQL views for monthly KPIs, top state by month, city revenue and recent orders.</p>
+            <p class="result"><strong>5 KPIs</strong><span>per month: orders, revenue, AOV, delivery time, late-delivery rate</span></p>
+            <div class="chips"><span class="chip">MySQL</span><span class="chip">CTEs</span><span class="chip">Views</span></div>
+            <button class="button" type="button" data-open="d-olist">Read case study <span aria-hidden="true">→</span></button>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="contact" class="contact-section" aria-label="Contact">
+    <section id="skills" aria-label="Skills">
+      <div class="section-heading">
+        <h2>Toolkit</h2>
+        <p>What I reach for, grouped by the job it does.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group glass"><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span></div></div>
+        <div class="skill-group glass"><h3>Analysis &amp; ML</h3><div class="chips"><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Scikit-learn</span><span class="chip">XGBoost</span></div></div>
+        <div class="skill-group glass"><h3>Visualization</h3><div class="chips"><span class="chip">Tableau</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div></div>
+        <div class="skill-group glass"><h3>Databases</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">CTEs</span><span class="chip">Window functions</span><span class="chip">Views</span><span class="chip">Indexing</span></div></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section glass" aria-label="Contact">
       <div>
         <h2>Let’s connect.</h2>
         <p>Open to data analyst, AI automation, and Python/SQL-focused opportunities.</p>
       </div>
       <div class="contact-links">
-        <a class="button primary" href="mailto:sadigzadehabib@gmail.com">Email</a>
-        <a class="button secondary" href="https://linkedin.com/in/habib-sadigzade" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="button secondary" href="https://github.com/sadigzadehabib" target="_blank" rel="noopener">GitHub</a>
+        <a class="button primary" href="mailto:sadigzadehabib@gmail.com">Email me</a>
+        <button class="button" type="button" id="copy-email" data-email="sadigzadehabib@gmail.com">Copy email</button>
+        <a class="button" href="https://linkedin.com/in/habib-sadigzade" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="button" href="https://github.com/sadigzadehabib" target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="site-shell">© 2026 Habib Sadigzade. Built with HTML and CSS.</div>
+    <div class="site-shell"><span>© 2026 Habib Sadigzade</span><a href="#top">Back to top ↑</a></div>
   </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ PROJECT DETAILS ============ -->
+
+  <dialog class="modal" id="d-apartment" aria-labelledby="t-apartment">
+    <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    <div class="modal-scroll">
+      <span class="project-label">Safety analytics</span>
+      <h3 id="t-apartment">Apartment Safety Score Toronto</h3>
+      <p class="lede">A Safety Score Ranking for Toronto apartment buildings, built from Toronto's apartment building registration data and weighted on fire safety, emergency preparedness and accessibility.</p>
+
+      <div class="kpis">
+        <div class="kpi"><strong>3,507</strong><span>buildings scored, from 3,597 registrations</span></div>
+        <div class="kpi"><strong>13</strong><span>weighted safety factors</span></div>
+        <div class="kpi"><strong>0–100</strong><span>score scale (observed range 1.9 to 94.9)</span></div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail"><small>Problem</small><p>There is no standardized way to rank apartment buildings on safety compliance, and the registration data has many attributes (70 columns) that need careful selection.</p></div>
+        <div class="detail"><small>Approach</small><p>Kept 21 relevant columns, filled gaps with "NO" or 0, and dropped rows missing a postal code or year built. Grouped postal prefixes into Toronto regions and buildings into 25-year age groups. Encoded Yes/No as 1/0 and weighted 13 factors: approved fire-safety plan 18%; fire alarm, sprinklers, fire escape and emergency power 10% each; the rest 5%, and elevators 2%.</p></div>
+        <div class="detail"><small>Result</small><p>Newest buildings (1–25 years) average ~0.72; buildings aged 76–175 years average ~0.45–0.54; 200+ year-old buildings recover to ~0.68. Scarborough is highest (~0.68); West Toronto and Etobicoke/York are lower (~0.53–0.57). Averages are on the 0–1 scale.</p></div>
+      </div>
+
+      <figure>
+        <div class="fig"><img src="assets/charts/apt-by-age.png" alt="Average safety score by building age group" loading="lazy" /></div>
+        <figcaption>Average safety score by building age group.</figcaption>
+      </figure>
+
+      <h4>Recommendations</h4>
+      <ul>
+        <li>Target safety regulations at mid-aged buildings (76–175 years old) to reduce fire hazards and modernize safety infrastructure.</li>
+        <li>Study why Scarborough has higher safety scores and apply similar policies to lower-scoring regions.</li>
+        <li>Encourage landlords and property owners to upgrade fire-safety features to push scores above 0.8.</li>
+      </ul>
+
+      <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Scikit-learn</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div>
+      <div class="modal-actions">
+        <a class="button primary" href="https://github.com/SadigzadeHabib/portfolio/blob/main/apartment-safety-score-in-toronto.ipynb" target="_blank" rel="noopener">View code on GitHub ↗</a>
+        <button class="button" type="button" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="d-churn" aria-labelledby="t-churn">
+    <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    <div class="modal-scroll">
+      <span class="project-label">Machine learning</span>
+      <h3 id="t-churn">Churn Prediction</h3>
+      <p class="lede">Four models compared on Orange Telecom customer data to identify who is likely to churn, and which features drive it.</p>
+
+      <div class="kpis">
+        <div class="kpi"><strong>3,333</strong><span>customers analysed</span></div>
+        <div class="kpi"><strong>4</strong><span>models compared</span></div>
+        <div class="kpi"><strong>82.5%</strong><span>XGBoost recall: 80 of 97 churners caught in the test set</span></div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail"><small>Problem</small><p>Only a small share of customers churn (class imbalance), so accuracy alone is misleading. Missing a real churner costs more than flagging a loyal customer, so recall is prioritised.</p></div>
+        <div class="detail"><small>Approach</small><p>Dropped the four charge columns (correlation 1.00 with minutes), voice_mail_plan (0.96 with voicemail messages), state and area code. Used an 80/20 train-test split and class weighting, then compared four models and lowered the Random Forest and XGBoost threshold to 0.4.</p></div>
+        <div class="detail"><small>Result</small><p>XGBoost gave the best overall performance: 94.3% accuracy, 82.5% recall and 79.2% precision, catching more churners than any other model. Top drivers: international plan, then customer-service calls (4 or more calls shows a visible spike in churn).</p></div>
+      </div>
+
+      <h4>Model comparison (test set)</h4>
+      <div class="table-wrap">
+        <table class="models">
+          <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th></tr></thead>
+          <tbody>
+            <tr><td>Logistic regression</td><td>78.3%</td><td>38.1%</td><td>81.3%</td></tr>
+            <tr><td>Polynomial logistic regression</td><td>84.9%</td><td>48.5%</td><td>82.3%</td></tr>
+            <tr><td>Random forest (threshold 0.4)</td><td>95.1%</td><td>88.1%</td><td>76.3%</td></tr>
+            <tr class="best"><td>XGBoost (threshold 0.4)</td><td>94.3%</td><td>79.2%</td><td>82.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <div class="fig"><img src="assets/charts/churn-feature-importance.png" alt="XGBoost feature importance chart" loading="lazy" /></div>
+        <figcaption>XGBoost feature importance.</figcaption>
+      </figure>
+
+      <h4>Recommendations</h4>
+      <ul>
+        <li>Implement targeted retention campaigns for customers with international plans, who show the highest likelihood of churn.</li>
+        <li>Establish a proactive support follow-up process for customers with frequent service interactions.</li>
+        <li>Design engagement-driven interventions (feature education or personalized outreach) for users with low voicemail usage or overall service activity.</li>
+      </ul>
+
+      <div class="chips"><span class="chip">Python</span><span class="chip">Scikit-learn</span><span class="chip">XGBoost</span><span class="chip">Pandas</span></div>
+      <div class="modal-actions">
+        <a class="button primary" href="https://github.com/SadigzadeHabib/portfolio/blob/main/telecom-churn-prediction.ipynb" target="_blank" rel="noopener">View code on GitHub ↗</a>
+        <button class="button" type="button" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="d-olist" aria-labelledby="t-olist">
+    <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    <div class="modal-scroll">
+      <span class="project-label">SQL analytics</span>
+      <h3 id="t-olist">Olist E-Commerce</h3>
+      <p class="lede">A MySQL pipeline that cleans the raw customer, order and order-item tables, builds one fact table with a row per order, and exposes four reporting views.</p>
+
+      <div class="kpis">
+        <div class="kpi"><strong>4</strong><span>tables built (3 cleaned + 1 fact)</span></div>
+        <div class="kpi"><strong>4</strong><span>reporting views</span></div>
+        <div class="kpi"><strong>5</strong><span>KPIs in the monthly view</span></div>
+      </div>
+
+      <div class="pipeline" aria-label="Data pipeline">
+        <span>raw order tables</span><i>→</i><span>*_cleaned</span><i>→</i><span class="hl">fact_orders_min</span><i>→</i><span class="hl">4 KPI views</span>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail"><small>Goal</small><p>One tidy fact table that KPIs and dashboards can query directly, instead of re-joining and re-cleaning the raw tables for each question.</p></div>
+        <div class="detail"><small>Approach</small><p>Kept one row per unique customer (earliest customer_id), converted order timestamps to dates, and floored item price and freight at 0. Rolled items up in a CTE, then joined everything into fact_orders_min with days_to_deliver, delay_days and gross_order_value, plus primary keys and indexes on date and state.</p></div>
+        <div class="detail"><small>Output</small><p>v_monthly_kpis, v_top_state_by_month (top state per month via ROW_NUMBER), v_city_revenue (revenue and orders by city), and v_recent_orders (last 90 days).</p></div>
+      </div>
+
+      <h4>KPIs in the monthly view</h4>
+      <ul>
+        <li>Orders and revenue (total gross order value = items + freight).</li>
+        <li>Average order value.</li>
+        <li>Average days to deliver (purchase to delivery).</li>
+        <li>Late-delivery rate: share of orders delivered after the estimated date.</li>
+      </ul>
+
+      <div class="chips"><span class="chip">MySQL</span><span class="chip">CTEs</span><span class="chip">Window functions</span><span class="chip">Views</span><span class="chip">Indexing</span></div>
+      <div class="modal-actions">
+        <a class="button primary" href="https://github.com/SadigzadeHabib/portfolio/blob/main/olist_ecommerce.sql" target="_blank" rel="noopener">View SQL on GitHub ↗</a>
+        <button class="button" type="button" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var dialogs = Array.prototype.slice.call(document.querySelectorAll("dialog.modal"));
+
+      function openDialog(id, push) {
+        var d = document.getElementById(id);
+        if (!d || !d.showModal) return;
+        dialogs.forEach(function (o) { if (o !== d && o.open) o.close(); });
+        if (!d.open) d.showModal();
+        root.classList.add("modal-open");
+        d.querySelector(".modal-scroll").scrollTop = 0;
+        if (push) history.replaceState(null, "", "#" + id);
+      }
+
+      document.querySelectorAll("[data-open]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          openDialog(el.getAttribute("data-open"), true);
+        });
+      });
+
+      // Previous / next project links at the bottom of every popup
+      dialogs.forEach(function (d, i) {
+        var nav = document.createElement("div");
+        nav.className = "modal-nav";
+        [[-1, "← Previous project"], [1, "Next project →"]].forEach(function (p) {
+          var target = dialogs[(i + p[0] + dialogs.length) % dialogs.length];
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "button";
+          b.textContent = p[1] + ": " + target.querySelector("h3").textContent;
+          b.addEventListener("click", function () { openDialog(target.id, true); });
+          nav.appendChild(b);
+        });
+        d.querySelector(".modal-scroll").appendChild(nav);
+
+        d.addEventListener("close", function () {
+          if (!dialogs.some(function (o) { return o.open; })) {
+            root.classList.remove("modal-open");
+            if (location.hash === "#" + d.id) history.replaceState(null, "", location.pathname + location.search + "#projects");
+          }
+        });
+        d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+        d.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", function () { d.close(); }); });
+      });
+
+      // Shareable deep links, e.g. /#d-churn opens that case study directly
+      function fromHash() {
+        var id = location.hash.slice(1);
+        if (id.indexOf("d-") === 0) openDialog(id, false);
+      }
+      window.addEventListener("hashchange", fromHash);
+      fromHash();
+
+      // Highlight the nav link of the section currently in view
+      var links = Array.prototype.slice.call(document.querySelectorAll("[data-spy]"));
+      var sections = ["projects", "skills", "contact"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      function spy() {
+        var current = null;
+        sections.forEach(function (s) { if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s.id; });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = "contact";
+        links.forEach(function (a) {
+          if (a.getAttribute("href") === "#" + current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+      }
+      window.addEventListener("scroll", spy, { passive: true });
+      spy();
+
+      // Copy email with visible confirmation
+      var toast = document.getElementById("toast"), timer;
+      function say(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove("show"); }, 2200); }
+      var copy = document.getElementById("copy-email");
+      if (copy) copy.addEventListener("click", function () {
+        var email = copy.getAttribute("data-email");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () { say("Email copied"); }, function () { say(email); });
+        } else { say(email); }
+      });
+    })();
+  </script>
 </body>
 </html>
