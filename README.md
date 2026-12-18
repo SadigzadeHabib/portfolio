@@ -32,7 +32,6 @@ Toronto-based Data Analyst with 2+ years of experience in **SQL, Python, Power B
 ├── index.html                  # the whole site (inline CSS + JS, no build step)
 ├── assets/                     # favicon, social preview image, charts used in case studies
 │   └── charts/
-├── pictures/                   # project card images
 ├── projects/
 │   ├── apartment-safety-score/     # Jupyter notebook + README
 │   ├── telecom-churn-prediction/   # Jupyter notebook + README

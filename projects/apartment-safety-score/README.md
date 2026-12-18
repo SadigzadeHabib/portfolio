@@ -23,7 +23,7 @@ City of Toronto Apartment Building Registration dataset: 3,597 buildings, 70 col
 ## Findings
 - Scores are bimodal (clusters at ~0.3–0.5 and ~0.6–0.8); observed range 1.9 to 94.9.
 - Newest buildings (1–25 years) average **~0.72**; buildings aged 76–175 years drop to **~0.45–0.54**; 200+ year-old buildings recover to ~0.68.
-- **Scarborough** has the highest regional average (~0.68); West Toronto and Etobicoke/York are lowest (~0.53–0.57).
+- **Scarborough** has the highest regional average (~0.68); Etobicoke and West Toronto / York are lowest (~0.53–0.57).
 
 ![Average safety score by building age group](../../assets/charts/apt-by-age.png)
 
