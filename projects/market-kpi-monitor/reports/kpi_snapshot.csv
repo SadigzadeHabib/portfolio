@@ -1,0 +1,6 @@
+series,label,unit,value,chg_1d_pct,chg_1w_pct,chg_1m_pct,chg_ytd_pct,high_52w,low_52w,range_position_pct,vol_20d_ann_pct,zscore_1d
+usd_cad,USD/CAD,CAD per USD,1.4365,0.0,0.7929,0.4194,4.7623,1.4385,1.3518,97.6932,5.0212,-0.1366
+wti,WTI crude,USD/bbl,77.73,-1.8437,-7.695,-12.8978,35.7492,114.58,56.01,37.0838,41.5769,-0.4001
+brent,Brent crude,USD/bbl,83.33,-1.1272,-17.7881,-10.3014,35.8272,138.21,61.08,28.8474,54.1475,-0.1509
+henry_hub,Henry Hub gas,USD/MMBtu,3.29,4.1139,6.4725,2.8125,-17.75,30.72,2.42,3.0742,107.7577,0.7101
+wti_cad,WTI in CAD,CAD/bbl,111.6591,-1.8437,-6.9632,-12.5325,42.2139,159.3235,77.4506,41.7825,39.5814,-0.4137

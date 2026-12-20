@@ -202,6 +202,17 @@
     .in .col:nth-child(5) .node { transition-delay: 0.3s; }
     .flow .arrow { color: var(--muted); text-align: center; font-size: 0.9rem; }
 
+    /* automation cards */
+    .flow.auto .node { font-family: inherit; font-size: 0.76rem; }
+    .flow.auto .node b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.15rem; color: var(--accent); line-height: 1.1; }
+    .flow.auto .node.hl b { color: var(--card); }
+    .spark { width: 100%; height: auto; display: block; }
+    .spark .ln { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+    .spark .base { stroke: var(--line); stroke-width: 1; }
+    .spark text { font-size: 11px; fill: var(--body); font-family: inherit; }
+    .spark .alert { fill: #B4432F; stroke: var(--bg-2); stroke-width: 2; }
+    .spark .peak { fill: var(--accent); stroke: var(--bg-2); stroke-width: 2; }
+
     /* ---------- timeline ---------- */
     .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
     .timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
@@ -443,7 +454,7 @@
     <section id="projects" class="block" aria-labelledby="proj-h">
       <div class="head reveal">
         <div><span class="eyebrow">Case studies</span><h2 id="proj-h">Selected projects</h2></div>
-        <p>Public datasets, real outputs, and a recommendation at the end of each. Click any chart for the full case study.</p>
+        <p>Public datasets, real outputs, and automation that runs on its own. Click any chart for the full case study.</p>
       </div>
 
       <div class="projects">
@@ -482,6 +493,63 @@
             <div class="p-actions">
               <button class="button primary sm" type="button" data-open="d-apartment">Read case study <span aria-hidden="true">→</span></button>
               <a class="button sm" href="https://github.com/SadigzadeHabib/portfolio/tree/main/projects/apartment-safety-score" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project card reveal">
+          <button class="viz" type="button" data-open="d-dq" aria-label="Open case study: Automated Data-Quality Pipeline">
+            <span class="viz-cap">Latest run · run_summary.json</span>
+            <div class="flow auto" aria-hidden="true">
+              <div class="col"><span class="node"><b>8</b>raw tables</span><span class="node"><b>1.55M</b>rows read</span></div>
+              <span class="arrow">→</span>
+              <div class="col"><span class="node hl"><b>41</b>quality rules</span><span class="node"><b>8.9 s</b>runtime</span></div>
+              <span class="arrow">→</span>
+              <div class="col"><span class="node"><b>51</b>quarantined</span><span class="node"><b>361K</b>auto-fixed</span><span class="node"><b>3,178</b>flagged</span></div>
+            </div>
+          </button>
+          <div class="p-body">
+            <span class="eyebrow">Automation · Python</span>
+            <h3>Automated Data-Quality Pipeline</h3>
+            <p class="summary">Validates, cleans and loads 1.5M raw Olist marketplace rows into a SQLite warehouse, then publishes a data-quality report and blocks bad loads with a quality gate.</p>
+            <ul class="p-stats">
+              <li><strong>41</strong><span>automated rules</span></li>
+              <li><strong>75.6→99.7%</strong><span>join coverage</span></li>
+              <li><strong>98.7%</strong><span>orders fully trusted</span></li>
+            </ul>
+            <ul class="chips"><li class="chip">Pandas</li><li class="chip">SQLite</li><li class="chip">Pytest</li><li class="chip">GitHub Actions</li></ul>
+            <div class="p-actions">
+              <button class="button primary sm" type="button" data-open="d-dq">Read case study <span aria-hidden="true">→</span></button>
+              <a class="button sm" href="https://github.com/SadigzadeHabib/portfolio/tree/main/projects/olist-data-quality-pipeline" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project card reveal">
+          <button class="viz" type="button" data-open="d-market" aria-label="Open case study: Market KPI Monitor and Alerts">
+            <span class="viz-cap">Henry Hub gas · Dec 2025 – Feb 2026 · USD/MMBtu</span>
+            <svg class="spark" viewBox="0 0 460 150" role="img" aria-label="Henry Hub gas price line: the monitor raised a high alert on 20 January 2026 at $4.00, three trading days before the price peaked at $30.72">
+              <line class="base" x1="8.0" y1="142" x2="452.0" y2="142" />
+              <polyline class="ln" points="8.0,125.7 18.3,127.0 28.7,126.7 39.0,125.8 49.3,127.0 59.6,126.6 70.0,127.8 80.3,128.1 90.6,123.8 100.9,123.6 111.3,125.2 121.6,130.2 131.9,130.1 142.2,129.0 152.6,129.8 162.9,130.0 173.2,129.9 183.5,129.4 193.9,128.9 204.2,129.8 214.5,129.2 224.8,125.2 235.2,121.2 245.5,106.7 255.8,13.4 266.1,37.3 276.5,70.0 286.8,102.9 297.1,99.1 307.4,111.9 317.8,123.6 328.1,124.8 338.4,113.2 348.7,119.9 359.1,123.7 369.4,128.4 379.7,128.7 390.0,128.4 400.4,127.6 410.7,128.4 421.0,128.9 431.3,129.5 441.7,129.1 452.0,128.8" />
+              <circle class="alert" cx="224.8" cy="125.2" r="5.5" />
+              <text x="216.8" y="111.2" text-anchor="end">Alert · 20 Jan · $4.00</text>
+              <circle class="peak" cx="255.8" cy="13.4" r="5" />
+              <text x="265.8" y="17.4">Peak · 23 Jan · $30.72</text>
+            </svg>
+          </button>
+          <div class="p-body">
+            <span class="eyebrow">Automation · Finance KPIs</span>
+            <h3>Market KPI Monitor &amp; Alerts</h3>
+            <p class="summary">A weekday job that tracks USD/CAD, WTI, Brent and natural gas, writes a one-page KPI brief and posts threshold and anomaly alerts to Slack or Teams.</p>
+            <ul class="p-stats">
+              <li><strong>5</strong><span>KPIs tracked daily</span></li>
+              <li><strong>298</strong><span>alerts backtested since 2024</span></li>
+              <li><strong>3 days</strong><span>early on the 2026 gas spike</span></li>
+            </ul>
+            <ul class="chips"><li class="chip">Pandas</li><li class="chip">Cron scheduling</li><li class="chip">Webhooks</li><li class="chip">GitHub Actions</li></ul>
+            <div class="p-actions">
+              <button class="button primary sm" type="button" data-open="d-market">Read case study <span aria-hidden="true">→</span></button>
+              <a class="button sm" href="https://github.com/SadigzadeHabib/portfolio/tree/main/projects/market-kpi-monitor" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
         </article>
@@ -630,6 +698,7 @@
             <li class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg>Git</li>
             <li class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li>
             <li class="tool"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.5 2.5 5-5.3"/></svg>Data validation</li>
+            <li class="tool"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/><path d="M12 8v4l2.5 2"/></svg>Scheduled automation</li>
             <li class="tool"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M17.8 3v3.6h-3.6M6.2 21v-3.6h3.6"/></svg>Agile</li>
             <li class="tool"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/></svg>Documentation</li>
             <li class="tool"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>LLM workflows</li>
@@ -842,6 +911,103 @@
       </div>
     </div>
   </dialog>
+
+  <dialog class="modal" id="d-dq" aria-labelledby="t-dq">
+    <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    <div class="modal-scroll">
+      <span class="eyebrow">Automation · Python · SQLite</span>
+      <h3 class="title" id="t-dq">Automated Data-Quality Pipeline</h3>
+      <p class="lede">Dashboards are only as good as the data under them, and checking it by hand doesn’t scale. I built a pipeline that downloads the raw Olist marketplace data, runs 41 declarative rules across 8 tables, quarantines or repairs bad rows, loads a clean SQLite warehouse and publishes a report. If critical rules fail it exits with an error, so a scheduler stops bad data before anyone sees it.</p>
+
+      <div class="kpis">
+        <div class="kpi"><strong>1.55M</strong><span>raw rows validated per run</span></div>
+        <div class="kpi"><strong>41</strong><span>rules; 20 found real issues</span></div>
+        <div class="kpi"><strong>75.6→99.7%</strong><span>customer-to-location join coverage</span></div>
+        <div class="kpi"><strong>8.9 s</strong><span>end-to-end runtime</span></div>
+      </div>
+
+      <div class="pipeline" aria-label="Pipeline steps">
+        <span>download + SHA-256</span><i>→</i><span>schema contract</span><i>→</i><span class="hl">41 rules</span><i>→</i><span>quarantine · fix · flag</span><i>→</i><span>SQLite warehouse</span><i>→</i><span class="hl">report + quality gate</span>
+      </div>
+
+      <figure>
+        <div class="fig"><img src="assets/charts/dq-report.png" alt="Screenshot of the generated data-quality report: 1,550,851 rows checked, 21 of 41 rules passed, 51 rows quarantined" loading="lazy" /></div>
+        <figcaption>The HTML report the pipeline writes on every run.</figcaption>
+      </figure>
+
+      <h4>What the rules caught in the real data</h4>
+      <ul class="list">
+        <li><strong>Broken join keys:</strong> 24% of customer and 33% of seller zip codes had lost their leading zero, silently dropping a quarter of customers from any regional analysis. Fixed automatically.</li>
+        <li><strong>Timeline errors:</strong> 166 orders handed to the carrier before they were bought, 23 delivered before shipping, 8 “delivered” with no date. Flagged, not deleted.</li>
+        <li><strong>Money that doesn’t reconcile:</strong> 312 orders where payments differ from items + freight by more than R$1.</li>
+        <li><strong>Duplicates and impossible values:</strong> 261,831 duplicate geolocation rows collapsed to one point per zip, and 42 coordinates outside Brazil quarantined.</li>
+      </ul>
+
+      <div class="detail-grid">
+        <div class="detail"><small>Rule book</small><p>Each rule is one line: id, table, severity, action and a function that returns the failing rows. Keys, foreign keys, allowed values, ranges, timeline order and cross-table reconciliation.</p></div>
+        <div class="detail"><small>Actions</small><p><code>quarantine</code> moves rows to a table with the reasons, <code>fix</code> repairs them, <code>flag</code> keeps them with a <code>dq_flags</code> tag. A <code>v_order_summary</code> view exposes an <code>is_trusted</code> column.</p></div>
+        <div class="detail"><small>Automation</small><p>Runs weekly and on every change through GitHub Actions, with 15 unit tests first. Every run is logged to the warehouse so quality can be tracked over time.</p></div>
+      </div>
+
+      <figure>
+        <div class="fig"><img src="assets/charts/dq-issues-by-rule.png" alt="Bar chart of the share of rows affected by each failing rule" loading="lazy" /></div>
+        <figcaption>Share of rows affected by each rule that found issues (log scale).</figcaption>
+      </figure>
+
+      <ul class="chips"><li class="chip">Python</li><li class="chip">Pandas</li><li class="chip">SQLite</li><li class="chip">Data validation</li><li class="chip">Pytest</li><li class="chip">GitHub Actions</li></ul>
+      <div class="modal-actions">
+        <a class="button primary" href="https://github.com/SadigzadeHabib/portfolio/tree/main/projects/olist-data-quality-pipeline" target="_blank" rel="noopener">View code on GitHub ↗</a>
+        <button class="button" type="button" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="d-market" aria-labelledby="t-market">
+    <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    <div class="modal-scroll">
+      <span class="eyebrow">Automation · Finance KPIs · Python</span>
+      <h3 class="title" id="t-market">Market KPI Monitor &amp; Alerts</h3>
+      <p class="lede">Finance teams in Canada watch the dollar and energy prices every morning. I automated that: a weekday job pulls USD/CAD, WTI, Brent and Henry Hub natural gas from public Federal Reserve and EIA data, builds a KPI table, runs alert rules, writes a one-page brief and posts the alerts to a Slack or Teams channel. The same code backtests every rule, so thresholds are tuned on history before they page anyone.</p>
+
+      <div class="kpis">
+        <div class="kpi"><strong>5</strong><span>KPIs incl. oil priced in CAD</span></div>
+        <div class="kpi"><strong>4 + 1</strong><span>alert rules plus a data-freshness check</span></div>
+        <div class="kpi"><strong>298</strong><span>alerts in the 2024–2026 backtest</span></div>
+        <div class="kpi"><strong>~3 s</strong><span>per run, download included</span></div>
+      </div>
+
+      <figure>
+        <div class="fig"><img src="assets/charts/market-brief.png" alt="Screenshot of the generated KPI brief with value, 1D, 1W, 1M, YTD change, 52-week range and volatility for each series" loading="lazy" /></div>
+        <figcaption>The brief generated for 15 Dec 2026.</figcaption>
+      </figure>
+
+      <h4>Alert rules</h4>
+      <ul class="list">
+        <li><strong>Anomaly (high):</strong> a daily move of 3+ standard deviations against the previous 60 trading days, with no look-ahead.</li>
+        <li><strong>Weekly move (medium):</strong> 5-day change beyond ±1.5% for USD/CAD, ±8% for oil, ±15% for gas; fires once per shock.</li>
+        <li><strong>52-week high or low (info):</strong> debounced for 20 days. De-duplication cut backtest alerts from 403 to 298.</li>
+        <li><strong>Stale data (high):</strong> warns when a source stops updating, with a longer limit for the weekly Fed FX release.</li>
+      </ul>
+
+      <div class="detail-grid">
+        <div class="detail"><small>Proof it works</small><p>In January 2026 the monitor raised a high alert on Henry Hub gas on 20 Jan at $4.00, three trading days before it peaked at $30.72.</p></div>
+        <div class="detail"><small>KPIs</small><p>Latest value, 1D / 1W / 1M / YTD change, 52-week high, low and position, 20-day annualised volatility and a daily z-score.</p></div>
+        <div class="detail"><small>Automation</small><p>GitHub Actions cron at 08:00 Toronto time on weekdays, tests first, brief uploaded as an artifact, alerts posted through a webhook secret.</p></div>
+      </div>
+
+      <figure>
+        <div class="fig"><img src="assets/charts/market-series.png" alt="Five line charts of USD/CAD, WTI, Brent, Henry Hub gas and WTI in CAD over 12 months with alert markers" loading="lazy" /></div>
+        <figcaption>Last 12 months with the alerts each rule raised.</figcaption>
+      </figure>
+
+      <ul class="chips"><li class="chip">Python</li><li class="chip">Pandas</li><li class="chip">Time series</li><li class="chip">Alerting</li><li class="chip">Webhooks</li><li class="chip">GitHub Actions</li></ul>
+      <div class="modal-actions">
+        <a class="button primary" href="https://github.com/SadigzadeHabib/portfolio/tree/main/projects/market-kpi-monitor" target="_blank" rel="noopener">View code on GitHub ↗</a>
+        <button class="button" type="button" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
 
   <script>
   (function () {

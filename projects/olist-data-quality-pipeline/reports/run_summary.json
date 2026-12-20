@@ -1,0 +1,522 @@
+{
+  "run_id": "20261220T025755Z-f42478",
+  "finished_at": "2026-12-20 02:58 UTC",
+  "rows_raw": 1550851,
+  "rows_loaded": 569689,
+  "rows_quarantined": 51,
+  "rows_fixed": 360965,
+  "rows_flagged": 3178,
+  "checks_total": 41,
+  "checks_passed": 21,
+  "gate": "PASSED",
+  "source_files": {
+    "orders": {
+      "file": "olist_orders_dataset.csv",
+      "bytes": 17654914,
+      "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf"
+    },
+    "order_items": {
+      "file": "olist_order_items_dataset.csv",
+      "bytes": 15007623,
+      "sha256": "4f6abdbbc94036d0df4a76fa0520c072e31a40119d70f7f370fba1e2285d2bcb"
+    },
+    "payments": {
+      "file": "olist_order_payments_dataset.csv",
+      "bytes": 5647783,
+      "sha256": "61674868ed7b872aac3dcd95bf774448a88f6426b183f21be55f75af021ffdec"
+    },
+    "reviews": {
+      "file": "olist_order_reviews_dataset.csv",
+      "bytes": 14451670,
+      "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7"
+    },
+    "customers": {
+      "file": "olist_customers_dataset.csv",
+      "bytes": 8562270,
+      "sha256": "c26c17f59f3027a6a0dbeb8f1fa373c38f3323ecc84f225a8f4820e5bb288df8"
+    },
+    "products": {
+      "file": "olist_products_dataset.csv",
+      "bytes": 2379446,
+      "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc"
+    },
+    "sellers": {
+      "file": "olist_sellers_dataset.csv",
+      "bytes": 163589,
+      "sha256": "31eb9bd50d684526a78f2389413ce61841e97692de7b828fe7d956b534586312"
+    },
+    "geolocation": {
+      "file": "olist_geolocation_dataset.csv",
+      "bytes": 61273883,
+      "sha256": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6"
+    },
+    "category_translation": {
+      "file": "product_category_name_translation.csv",
+      "bytes": 2613,
+      "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278"
+    }
+  },
+  "runtime_seconds": 8.9,
+  "tables": {
+    "orders": {
+      "raw": 99441,
+      "loaded": 99441,
+      "quarantined": 0,
+      "flagged": 1290
+    },
+    "order_items": {
+      "raw": 112650,
+      "loaded": 112650,
+      "quarantined": 0,
+      "flagged": 0
+    },
+    "payments": {
+      "raw": 103886,
+      "loaded": 103877,
+      "quarantined": 9,
+      "flagged": 0
+    },
+    "reviews": {
+      "raw": 99224,
+      "loaded": 99224,
+      "quarantined": 0,
+      "flagged": 1603
+    },
+    "customers": {
+      "raw": 99441,
+      "loaded": 99441,
+      "quarantined": 0,
+      "flagged": 279
+    },
+    "products": {
+      "raw": 32951,
+      "loaded": 32951,
+      "quarantined": 0,
+      "flagged": 6
+    },
+    "sellers": {
+      "raw": 3095,
+      "loaded": 3095,
+      "quarantined": 0,
+      "flagged": 0
+    },
+    "geolocation": {
+      "raw": 1000163,
+      "loaded": 19010,
+      "quarantined": 42,
+      "flagged": 0
+    }
+  },
+  "checks": [
+    {
+      "check_id": "ORD-001",
+      "table": "orders",
+      "description": "order_id is present and unique",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 99441,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "ORD-002",
+      "table": "orders",
+      "description": "customer_id exists in customers",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 99441,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "ORD-003",
+      "table": "orders",
+      "description": "order_status is a known value",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 99441,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "ORD-004",
+      "table": "orders",
+      "description": "approval is not before purchase",
+      "severity": "warning",
+      "action": "flag",
+      "rows_checked": 99441,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "ORD-005",
+      "table": "orders",
+      "description": "carrier hand-off is not before purchase",
+      "severity": "warning",
+      "action": "flag",
+      "rows_checked": 99441,
+      "rows_failed": 166,
+      "failure_rate": 0.001669
+    },
+    {
+      "check_id": "ORD-006",
+      "table": "orders",
+      "description": "customer delivery is not before carrier hand-off",
+      "severity": "warning",
+      "action": "flag",
+      "rows_checked": 99441,
+      "rows_failed": 23,
+      "failure_rate": 0.000231
+    },
+    {
+      "check_id": "ORD-007",
+      "table": "orders",
+      "description": "delivered orders have a delivery date",
+      "severity": "warning",
+      "action": "flag",
+      "rows_checked": 99441,
+      "rows_failed": 8,
+      "failure_rate": 8e-05
+    },
+    {
+      "check_id": "ORD-008",
+      "table": "orders",
+      "description": "canceled orders have no delivery date",
+      "severity": "warning",
+      "action": "flag",
+      "rows_checked": 99441,
+      "rows_failed": 6,
+      "failure_rate": 6e-05
+    },
+    {
+      "check_id": "ORD-009",
+      "table": "orders",
+      "description": "order has at least one line item",
+      "severity": "warning",
+      "action": "flag",
+      "rows_checked": 99441,
+      "rows_failed": 775,
+      "failure_rate": 0.007794
+    },
+    {
+      "check_id": "ORD-010",
+      "table": "orders",
+      "description": "payments match items + freight (\u00b1R$1.00)",
+      "severity": "warning",
+      "action": "flag",
+      "rows_checked": 99441,
+      "rows_failed": 312,
+      "failure_rate": 0.003138
+    },
+    {
+      "check_id": "ITM-001",
+      "table": "order_items",
+      "description": "(order_id, order_item_id) is unique",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 112650,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "ITM-002",
+      "table": "order_items",
+      "description": "order_id exists in orders",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 112650,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "ITM-003",
+      "table": "order_items",
+      "description": "product_id exists in products",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 112650,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "ITM-004",
+      "table": "order_items",
+      "description": "seller_id exists in sellers",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 112650,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "ITM-005",
+      "table": "order_items",
+      "description": "price is greater than zero",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 112650,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "ITM-006",
+      "table": "order_items",
+      "description": "freight is not negative",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 112650,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "PAY-001",
+      "table": "payments",
+      "description": "(order_id, payment_sequential) is unique",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 103886,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "PAY-002",
+      "table": "payments",
+      "description": "order_id exists in orders",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 103886,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "PAY-003",
+      "table": "payments",
+      "description": "payment_type is a known method",
+      "severity": "warning",
+      "action": "quarantine",
+      "rows_checked": 103886,
+      "rows_failed": 3,
+      "failure_rate": 2.9e-05
+    },
+    {
+      "check_id": "PAY-004",
+      "table": "payments",
+      "description": "payment_value is greater than zero",
+      "severity": "warning",
+      "action": "quarantine",
+      "rows_checked": 103886,
+      "rows_failed": 9,
+      "failure_rate": 8.7e-05
+    },
+    {
+      "check_id": "PAY-005",
+      "table": "payments",
+      "description": "installments are at least 1",
+      "severity": "warning",
+      "action": "fix",
+      "rows_checked": 103886,
+      "rows_failed": 2,
+      "failure_rate": 1.9e-05
+    },
+    {
+      "check_id": "REV-001",
+      "table": "reviews",
+      "description": "(review_id, order_id) is unique",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 99224,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "REV-002",
+      "table": "reviews",
+      "description": "order_id exists in orders",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 99224,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "REV-003",
+      "table": "reviews",
+      "description": "review_score is between 1 and 5",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 99224,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "REV-004",
+      "table": "reviews",
+      "description": "review_id is not reused across orders",
+      "severity": "warning",
+      "action": "flag",
+      "rows_checked": 99224,
+      "rows_failed": 1603,
+      "failure_rate": 0.016155
+    },
+    {
+      "check_id": "REV-005",
+      "table": "reviews",
+      "description": "answer is not before review creation",
+      "severity": "warning",
+      "action": "flag",
+      "rows_checked": 99224,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "CUS-001",
+      "table": "customers",
+      "description": "customer_id is present and unique",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 99441,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "CUS-002",
+      "table": "customers",
+      "description": "customer_state is a Brazilian state code",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 99441,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "CUS-003",
+      "table": "customers",
+      "description": "zip prefix keeps its leading zero (5 digits)",
+      "severity": "warning",
+      "action": "fix",
+      "rows_checked": 99441,
+      "rows_failed": 23995,
+      "failure_rate": 0.241299
+    },
+    {
+      "check_id": "CUS-004",
+      "table": "customers",
+      "description": "zip prefix exists in geolocation",
+      "severity": "warning",
+      "action": "flag",
+      "rows_checked": 99441,
+      "rows_failed": 279,
+      "failure_rate": 0.002806
+    },
+    {
+      "check_id": "PRD-001",
+      "table": "products",
+      "description": "product_id is present and unique",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 32951,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "PRD-002",
+      "table": "products",
+      "description": "product has a category",
+      "severity": "warning",
+      "action": "fix",
+      "rows_checked": 32951,
+      "rows_failed": 610,
+      "failure_rate": 0.018512
+    },
+    {
+      "check_id": "PRD-003",
+      "table": "products",
+      "description": "category has an English translation",
+      "severity": "warning",
+      "action": "fix",
+      "rows_checked": 32951,
+      "rows_failed": 13,
+      "failure_rate": 0.000395
+    },
+    {
+      "check_id": "PRD-004",
+      "table": "products",
+      "description": "weight is recorded and above zero",
+      "severity": "warning",
+      "action": "flag",
+      "rows_checked": 32951,
+      "rows_failed": 6,
+      "failure_rate": 0.000182
+    },
+    {
+      "check_id": "SEL-001",
+      "table": "sellers",
+      "description": "seller_id is present and unique",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 3095,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "SEL-002",
+      "table": "sellers",
+      "description": "seller_state is a Brazilian state code",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 3095,
+      "rows_failed": 0,
+      "failure_rate": 0.0
+    },
+    {
+      "check_id": "SEL-003",
+      "table": "sellers",
+      "description": "seller_city is a clean city name",
+      "severity": "warning",
+      "action": "fix",
+      "rows_checked": 3095,
+      "rows_failed": 24,
+      "failure_rate": 0.007754
+    },
+    {
+      "check_id": "SEL-004",
+      "table": "sellers",
+      "description": "zip prefix keeps its leading zero (5 digits)",
+      "severity": "warning",
+      "action": "fix",
+      "rows_checked": 3095,
+      "rows_failed": 1027,
+      "failure_rate": 0.331826
+    },
+    {
+      "check_id": "GEO-001",
+      "table": "geolocation",
+      "description": "row is not an exact duplicate",
+      "severity": "warning",
+      "action": "fix",
+      "rows_checked": 1000163,
+      "rows_failed": 261831,
+      "failure_rate": 0.261788
+    },
+    {
+      "check_id": "GEO-002",
+      "table": "geolocation",
+      "description": "coordinates fall inside Brazil",
+      "severity": "critical",
+      "action": "quarantine",
+      "rows_checked": 1000163,
+      "rows_failed": 42,
+      "failure_rate": 4.2e-05
+    },
+    {
+      "check_id": "GEO-003",
+      "table": "geolocation",
+      "description": "city name is plain ASCII lowercase",
+      "severity": "warning",
+      "action": "fix",
+      "rows_checked": 1000163,
+      "rows_failed": 73463,
+      "failure_rate": 0.073451
+    }
+  ]
+}

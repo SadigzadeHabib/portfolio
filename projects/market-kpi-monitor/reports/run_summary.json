@@ -1,0 +1,22 @@
+{
+  "as_of": "2026-12-15",
+  "generated_at": "2026-12-20 03:00 UTC",
+  "series": [
+    "usd_cad",
+    "wti",
+    "brent",
+    "henry_hub",
+    "wti_cad"
+  ],
+  "business_days": 7811,
+  "recent_alerts": 2,
+  "lookback_days": 5,
+  "backtest_alerts": 298,
+  "last_observation": {
+    "usd_cad": "2026-12-11",
+    "wti": "2026-12-15",
+    "brent": "2026-12-15",
+    "henry_hub": "2026-12-15"
+  },
+  "runtime_seconds": 1.6
+}
